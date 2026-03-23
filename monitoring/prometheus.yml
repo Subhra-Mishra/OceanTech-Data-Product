@@ -1,0 +1,33 @@
+# =============================================================================
+# Prometheus scrape configuration
+# Place at: ./monitoring/prometheus.yml
+# =============================================================================
+global:
+  scrape_interval: 30s
+  evaluation_interval: 30s
+
+scrape_configs:
+  - job_name: airflow
+    static_configs:
+      - targets: ["airflow-webserver:8080"]
+    metrics_path: /admin/metrics
+
+  - job_name: trino
+    static_configs:
+      - targets: ["trino:8080"]
+    metrics_path: /v1/jmx/mbean/trino.execution:name=QueryManager
+
+  - job_name: fastapi
+    static_configs:
+      - targets: ["fastapi:8000"]
+    metrics_path: /metrics
+
+  - job_name: minio
+    static_configs:
+      - targets: ["minio:9000"]
+    metrics_path: /minio/v2/metrics/cluster
+
+  - job_name: mlflow
+    static_configs:
+      - targets: ["mlflow:5000"]
+    metrics_path: /metrics
