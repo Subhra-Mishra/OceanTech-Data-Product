@@ -1,0 +1,27 @@
+# python
+__pycache__/
+*.pyc
+.env
+venv/
+.venv/
+
+# data — tracked by DVC not git
+data/raw/**/*.csv
+data/raw/**/*.parquet
+data/raw/**/*.json
+data/raw/**/*.pdf
+
+# model weights — tracked by DVC
+models/**/*.pt
+models/**/*.pkl
+models/**/*.bin
+models/**/*.onnx
+
+# secrets — never commit these
+.env
+secrets.yml
+*.key
+
+# docker volumes
+minio_data/
+postgres_data/
